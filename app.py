@@ -19,10 +19,10 @@ class InsuranceInput(BaseModel):
     smoker: str
     region: str
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def home():
     with open("static/index.html", "r") as f:
-        return HTMLResponse(content=f.read())
+        return f.read()
 
 @app.post("/predict")
 def predict(data: InsuranceInput):

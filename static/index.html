@@ -1,35 +1,73 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Insurance Predictor</title>
+    <title>Insurance Cost Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        input, select, button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1e40af;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-    <h2>Medical Insurance Cost Predictor</h2>
 
-    <input id="age" placeholder="Age"><br>
-    <input id="bmi" placeholder="BMI"><br>
-    <input id="children" placeholder="Children"><br>
+<div class="card">
+    <h2>Insurance Cost Predictor</h2>
+
+    <input id="age" placeholder="Age">
+    <input id="bmi" placeholder="BMI">
+    <input id="children" placeholder="Children">
 
     <select id="sex">
         <option value="male">Male</option>
         <option value="female">Female</option>
-    </select><br>
+    </select>
 
     <select id="smoker">
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
-    </select><br>
+        <option value="yes">Smoker</option>
+        <option value="no">Non-Smoker</option>
+    </select>
 
     <select id="region">
         <option value="northwest">Northwest</option>
         <option value="northeast">Northeast</option>
         <option value="southwest">Southwest</option>
         <option value="southeast">Southeast</option>
-    </select><br><br>
+    </select>
 
     <button onclick="predict()">Predict</button>
 
-    <h3 id="result"></h3>
+    <div id="result"></div>
+</div>
 
 <script>
 async function predict() {
